@@ -1553,7 +1553,7 @@ body.is-dragging, body.is-dragging * {
       </div>
     </a>
 
-    <a href="index.html" class="card card-files">
+    <a href="https://file.venuszp.xyz" class="card card-files">
       <div class="card-glow"></div>
       <div class="card-grain"></div>
       <div class="card-content">
@@ -2154,12 +2154,13 @@ let stretchEnded = false;
 
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', function(e) {
+    const url = this.getAttribute('href');
+    if (!url) return;
     e.preventDefault();
     if (stretchData || stretchEnded) return;
     if (this.classList.contains('launching')) return;
     playTap();
 
-    const url = this.getAttribute('href');
     const el = this;
 
     taskQueue.enqueue('card', async () => {
